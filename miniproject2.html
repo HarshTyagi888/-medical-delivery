@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEDIFINDER</title>
+<style>
+body{margin:0;font-family: Arial, sans-serif;background:#e9f4ff;}
+header{background:#0a73d6;padding:20px;color:white;display:flex;justify-content:space-between;align-items:center;}
+nav a{color:white;margin-left:20px;text-decoration:none;font-weight:bold;}
+.hero{color: white; position: relative; text-align: center;}
+.hero .btn{background:#0a73d6;padding:12px 22px;color:white;text-decoration:none;border-radius:6px;font-weight:bold;}
+.medicine{padding:40px;text-align:center;}
+.medicine h2{color:#0a73d6;}
+.medicine select, .medicine input{padding:10px; border-radius:5px; margin-bottom:20px;}
+.medicine-box{display:flex;justify-content:center;gap:25px;margin-top:30px;flex-wrap:wrap;}
+.card{background:white;width:250px;padding:20px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);text-align:center;}
+.card h3{color:#0a73d6;}
+.price{font-weight:bold;margin-top:5px;}
+.delivery, .contact{background:white;padding:40px;text-align:center;}
+.contact form{max-width:500px;margin:auto;display:flex;flex-direction:column;gap:15px;}
+input, textarea{padding:12px;border-radius:6px;border:1px solid #bcd6f5;}
+button{padding:12px;background:#0a73d6;color:white;font-weight:bold;border:none;border-radius:6px;cursor:pointer;}
+footer{background:#0a73d6;color:white;text-align:center;padding:15px;margin-top:20px;}
+@media(max-width:768px){.hero{flex-direction:column;text-align:center;}.hero-text{max-width:100%;}}
+</style>
+</head>
+<body>
+<header>
+<h1>MEDIFINDER</h1>
+<nav>
+<a href="#home">Home</a>
+<a href="#medicine">Medicines</a>
+<a href="#delivery">Delivery</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home" style="
+    background: url('data:image/jpeg;base64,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') no-repeat center center/cover;
+    color: white;
+    position: relative;
+    padding: 100px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+">
+    <div style="background: rgba(0,0,0,0.5); padding: 40px; border-radius: 10px;">
+        <h2 style="font-size:36px;">Medicine Available Near You</h2>
+        <p style="font-size:18px; margin:20px 0;">
+            Find medicines easily at our nearby medical store.<br>
+            Fast home delivery within 2 km.
+        </p>
+        <a href="#contact" class="btn" style="background:#0a73d6; padding:12px 25px; font-size:18px;">Order Now</a>
+    </div>
+</section>
+
+<section class="medicine" id="medicine">
+<h2>Available Medicines</h2>
+<label for="diseaseSearch">Search by Disease:</label>
+<select id="diseaseSearch" onchange="filterMedicines()">
+<option value="">-- Select Disease --</option>
+<option value="fever">Fever</option>
+<option value="cold">Cold & Cough</option>
+<option value="pain">Body Pain</option>
+<option value="vitamin">Vitamin Deficiency</option>
+</select>
+<br>
+<label for="companySearch">Search by Company:</label>
+<input type="text" id="companySearch" placeholder="Enter Company Name" oninput="filterMedicines()">
+<br>
+<label for="medicineNameSearch">Search by Medicine Name:</label>
+<input type="text" id="medicineNameSearch" placeholder="Enter Medicine Name" oninput="filterMedicines()">
+
+<div class="medicine-box" id="medicineBox">
+<div class="card" data-disease="fever" data-company="Medico" data-name="Paracetamol" data-price="30">
+<h3>Paracetamol</h3>
+<p>Company: Medico</p>
+<p>Pain reliever & fever reducer.</p>
+<p class="price">₹30</p>
+</div>
+<div class="card" data-disease="vitamin" data-company="NutriCare" data-name="Vitamin C" data-price="120">
+<h3>Vitamin C</h3>
+<p>Company: NutriCare</p>
+<p>Boosts immunity & energy.</p>
+<p class="price">₹120</p>
+</div>
+<div class="card" data-disease="cold" data-company="HealthPlus" data-name="Cough Syrup" data-price="80">
+<h3>Cough Syrup</h3>
+<p>Company: HealthPlus</p>
+<p>Relief from cold & cough.</p>
+<p class="price">₹80</p>
+</div>
+<div class="card" data-disease="pain" data-company="Medico" data-name="Ibuprofen" data-price="50">
+<h3>Ibuprofen</h3>
+<p>Company: Medico</p>
+<p>Body pain & inflammation.</p>
+<p class="price">₹50</p>
+</div>
+<!-- Eye Drop -->
+<div class="card">
+    <h3>Eye Drop</h3>
+    <p>Used for eye irritation, redness & dryness relief.</p>
+    <p class="price">₹150</p>
+</div>
+
+<!-- Zifi 200 -->
+<div class="card">
+    <h3>Zifi 200</h3>
+    <p>Antibiotic used to treat bacterial infections.</p>
+    <p class="price">₹120</p>
+</div>
+
+<!-- Zatharin -->
+<div class="card">
+    <h3>Zatharin</h3>
+    <p>Used for throat infection, cold & mild fever.</p>
+    <p class="price">₹90</p>
+</div>
+
+</div>
+</section>
+
+<section class="delivery" id="delivery">
+<h2>Delivery Facility</h2>
+<p><strong>Home Delivery Available Only Within 2 km</strong></p>
+<p>Fast delivery from your nearest medical store. Enter your address while ordering to check availability.</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>Order Medicine Now</h2>
+<form onsubmit="checkDelivery(event)">
+<input type="text" id="customerName" placeholder="Your Name" required>
+<input type="tel" id="phoneNumber" placeholder="Phone Number" required>
+<input type="text" id="customerAddress" placeholder="Your Address (within 2 km)" required>
+<input type="number" id="pincode" placeholder="Enter Pincode" required>
+<textarea rows="4" id="medicineDetails" placeholder="Medicine Name & Quantity" required></textarea>
+<button type="submit">Place Order</button>
+</form>
+<p id="deliveryMessage" style="color:red; margin-top:10px;"></p>
+</section>
+
+<footer>
+© 2025 MEDIFINDER — All Rights Reserved
+</footer>
+
+<script>
+function filterMedicines(){
+    const selectedDisease = document.getElementById('diseaseSearch').value;
+    const companyInput = document.getElementById('companySearch').value.toLowerCase();
+    const nameInput = document.getElementById('medicineNameSearch').value.toLowerCase();
+    const cards = Array.from(document.querySelectorAll('#medicineBox .card'));
+    let filtered = cards.filter(card => {
+        const diseaseMatch = selectedDisease === '' || card.getAttribute('data-disease') === selectedDisease;
+        const companyMatch = card.getAttribute('data-company').toLowerCase().includes(companyInput);
+        const nameMatch = card.getAttribute('data-name').toLowerCase().includes(nameInput);
+        return diseaseMatch && companyMatch && nameMatch;
+    });
+    filtered.sort((a,b)=> parseInt(a.getAttribute('data-price')) - parseInt(b.getAttribute('data-price')));
+    const container = document.getElementById('medicineBox');
+    container.innerHTML = '';
+    filtered.forEach(card => container.appendChild(card));
+}
+
+function checkDelivery(e){
+    e.preventDefault();
+    const pincode = document.getElementById('pincode').value;
+    const deliveryMsg = document.getElementById('deliveryMessage');
+    if(pincode >= 110001 && pincode <= 110050){
+        deliveryMsg.style.color = 'green';
+        deliveryMsg.textContent = 'Delivery available! Your order has been placed.';
+    } else {
+        deliveryMsg.style.color = 'red';
+        deliveryMsg.textContent = 'Sorry, delivery is only available within 2 km.';
+    }
+}
+</script>
+</body>
+</html>
